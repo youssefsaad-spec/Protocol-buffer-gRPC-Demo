@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+option csharp_namespace = "PaymentService.protos";
+
+service PaymentService {
+  rpc ProcessPayment (PaymentRequest) returns (PaymentResponse);
+}
+
+
+message PaymentRequest{
+	string userId = 1;
+	double totalPrice = 2;
+}
+
+message PaymentResponse{
+	PaymentStatus status = 1;
+}
+
+enum PaymentStatus{
+	Success = 0;
+	Failed = 1;
+}
